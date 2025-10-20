@@ -169,7 +169,31 @@
             ranking_order[1].classList.remove('on1');
         })
 
+        // sec1
+        // 좌우측 버튼을 이용한 슬라이드
+        let left1 = document.querySelector('.left1');
+        let right1 = document.querySelector('.right1');
+        let movies_wrap = document.getElementById('movies_wrap');
         
+        let currentX1 = 0;
+        let moveAmount1 = 1200;
+        let maxMove1 = ( 8 * ( 250 + 50 ) ) - 1200;
+
+        right1.addEventListener('click',() => {
+            currentX1 -= moveAmount1;
+            if(currentX1 < maxMove1){
+                currentX1 = -maxMove1;
+            }
+            movies_wrap.style.transform = `translate3d(${currentX1}px, 0px, 0px)`;
+        })
+
+        left1.addEventListener('click',() => {
+            currentX1 += moveAmount1;
+            if(currentX1 > 0){
+                currentX1 = 0;
+            }
+            movies_wrap.style.transform = `translate3d(${currentX1}px, 0px, 0px)`;
+        })
 
         // 모달 배너 document
         // x버튼 누르면 모달 삭제
@@ -251,6 +275,17 @@
             isPlay2 = !isPlay2;
         })
 
+        // span버튼 클릭시 클릭한 span에 해당하는 img로 가도록
+        for (let i = 0; i < banner_btns.length; i++) {
+            banner_btns[i].addEventListener('click', function() {
+                // 클릭 시 처리할 코드
+                current2 = i;
+                stopSlide2();
+                slideShow2();
+                startSlide2();
+            });
+        }
+
         // section3 포스터 배열
 
         let movie_right3 = document.querySelector('.movie_right3');
@@ -259,6 +294,7 @@
         let p1 = document.querySelector('.p1');
         let p2 = document.querySelector('.p2');
         let p3 = document.querySelector('.p3');
+        let movie_left = document.querySelector('.movie_left');
 
         let movieNum = 1;
         let movieName = ["마작", "프랑켄슈타인 : 더 뮤지컬 라이브", "만남의 집", "그저 사고였을 뿐", "연의 편지"];
@@ -273,7 +309,7 @@
         for(let i = 0; i < movieName.length; i++){
             console.log(movieName.length)
             movie_right3.innerHTML += `
-            <div class="movieInfo">
+            <div class="movieInfo poster${i+1}">
                 <img src="img/movie_${movieNum + i}.jpg" alt="영화상세 보기" class="moviePoster"/> 
                 <p>${movieName[i]}</p>
             </div>
@@ -288,8 +324,10 @@
                 p3.innerHTML = movieStory[i];
                 if(i === 1){
                     p1.textContent = "#클래식소사이어티";
+                    movie_left.classList.add('change');
                 }else{
                     p1.textContent = "#필름소사이어티";
+                    movie_left.classList.remove('change');
                 }
             })
         }
@@ -300,12 +338,25 @@
         let cinema_wrap = document.getElementById('cinema_wrap');
         
 
-        right2.addEventListener('click',() => {
-            cinema_wrap.style.transform = 'translate3d(-180px, 0px, 0px)';
-        })
-        left2.addEventListener('click',() => {
-            cinema_wrap.style.transform = 'translate3d(180px, 0px, 0px)';
-        })
+        let currentX2 = 0;
+        const moveAmount2 = 180;
+        const maxMove2 = (  10 *  ( 170 + 10 ) ) - 1080;
+
+        right2.addEventListener('click', () => {
+            currentX2 -= moveAmount2; // 오른쪽 클릭이면 x축 음수 방향으로 이동
+            if (currentX2 < -maxMove2) {
+                currentX2 = -maxMove2;
+            }
+            cinema_wrap.style.transform = `translate3d(${currentX2}px, 0px, 0px)`;
+        });
+
+        left2.addEventListener('click', () => {
+            currentX2 += moveAmount2; // 왼쪽 클릭이면 x축 양수 방향으로 이동
+            if (currentX2 > 0) {
+                currentX2 = 0;
+            }
+            cinema_wrap.style.transform = `translate3d(${currentX2}px, 0px, 0px)`;
+        });
 
         // 모달배너 script
         // 이미지 자동 변경
@@ -321,14 +372,15 @@
         }
 
         // span버튼 클릭시 클릭한 span에 해당하는 img로 가도록
-        // for(let i = 0; i < total; i++){
-        //         btns[i].addEventListener('click',() => {
-        //             banner.src = `img/banner1_${i+1}.jpg`;
-        //             btns[current].classList.remove('num');
-        //             btns[i].classList.add('num');
-        //             startSlide(i);
-        //         })
-        //     }
+        for (let i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function() {
+                // 클릭 시 처리할 코드
+                current = i;
+                stopSlide();
+                slideShow();
+                startSlide();
+            });
+        }
 
         // 이미지 자동변경
         function startSlide(){

@@ -16,7 +16,14 @@ body{
     flex-direction: column;
     border-bottom: 1px solid #fff;
     position: relative;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
     background-color: #333;
+    z-index: 888;
+    width: 100%;
+    height: 100px;
 }
 .index_container header .header_TC{
     width: 1200px;
@@ -478,21 +485,11 @@ body{
     position: relative;
     padding-bottom: 100px;
 }
-.index_container .section1 .sec1_1{
-    display: flex;
-    width: 1450px;
-    margin: 0 auto;
-    gap: 100px;
-    align-items: center;
-}
-.index_container .section1 .sec1_1 i{
-    font-size: 30px;
-    margin-bottom: 60px;
-}
 .index_container .section1 .title{
     padding: 100px 0 30px 0;
     width: 1200px;
     margin: 0 auto;
+    margin-top: 60px;
 }
 .index_container .section1 .title span{
     padding: 0 0 10px 0;
@@ -509,7 +506,27 @@ body{
     color: #fff;
     text-decoration: underline;
 }
-.index_container .section1 .movies{
+.index_container .section1 .sec1_1{
+    display: flex;
+    width: 1450px;
+    margin: 0 auto;
+    gap: 100px;
+    align-items: center;
+}
+.index_container .section1 .sec1_1 i{
+    font-size: 30px;
+    margin-bottom: 60px;
+    cursor: pointer;
+}
+.index_container .section1 .sec1_1 .movies_float{
+    overflow: hidden;
+}
+.index_container .section1 .sec1_1 #movies_wrap{
+    float: left;
+    width: 1200px;
+    transition: transform 0.3s;
+}
+.index_container .section1 .sec1_1 .movies{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -517,7 +534,6 @@ body{
     gap: 50px;
     width: 1200px;
     flex-wrap: nowrap;
-    overflow: hidden;
     margin: 0 auto;
     margin-bottom: 20px;
 }
@@ -525,10 +541,98 @@ body{
     width: 250px;
     position: relative;
 }
+.index_container .section1 .movies .sec_movie::after{
+    content: "";
+    width: 250px;
+    height: 357px;
+    border-radius: 10px 0 0 0;
+    background: url('img/shadow.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: inline-block;
+    position: absolute;
+    top:0;
+    left: 0;
+    z-index: 10;
+}
+.index_container .section1 .movies .movie1::before{
+    content: "1";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie2::before{
+    content: "2";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;    
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie3::before{
+    content: "3";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie4::before{
+    content: "4";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie5::before{
+    content: "5";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie6::before{
+    content: "6";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie7::before{
+    content: "7";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
+.index_container .section1 .movies .movie8::before{
+    content: "8";
+    position: absolute;
+    top:10px;
+    left: 10px;
+    z-index: 50;
+    font-size: 25px;
+    font-style: italic;
+}
 .index_container .section1 .movies .sec_movie img{
     width: 250px;
     height: 357px;
     border-radius: 10px;
+    position: relative;
 }
 .index_container .section1 .movies .sec_movie .p_wrap{
     opacity: 0;
@@ -541,10 +645,12 @@ body{
     background-color: rgba(0,0,0,0.8);
     border-radius: 10px;
     padding: 20px;
+    z-index: 100;
 }
 .index_container .section1 .movies .sec_movie .p_wrap:hover{
     opacity: 1;
     cursor: pointer;
+    transition: 0.3s;
 }
 .index_container .section1 .movies .sec_movie .p_wrap .explanation{
     line-height: 1.6em;
@@ -783,6 +889,55 @@ body{
     gap: 13px;
     margin: 30px 0 100px 50px;
 }
+.index_container .section3 .sec3_2 .movie_right .movie_right3 .movieInfo{
+    position: relative;
+}
+.index_container .section3 .sec3_2 .movie_right .movie_right3 .poster1::after,
+.index_container .section3 .sec3_2 .movie_right .movie_right3 .poster3::after,
+.index_container .section3 .sec3_2 .movie_right .movie_right3 .poster4::after,
+.index_container .section3 .sec3_2 .movie_right .movie_right3 .poster5::after{
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    background: url(img/film_1.png);
+    background-repeat: no-repeat;
+}
+.index_container .section3 .sec3_2 .movie_right .movie_right3 .poster2::after{
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    background: url(img/film_2.png);
+    background-repeat: no-repeat;
+}
+.index_container .section3 .sec3_2 .movie_left{
+    position: relative;
+}
+.index_container .section3 .sec3_2 .movie_left::after{
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    width: 100px;
+    height: 100px;
+    background: url(img/film_main.png);
+    background-repeat: no-repeat;
+}
+.index_container .section3 .sec3_2 .movie_left.change::after{
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    width: 100px;
+    height: 100px;
+    background: url(img/film_main2.png);
+    background-repeat: no-repeat;
+}
 .index_container .section3 .sec3_2 .movie_right .movie_right3 img{
     width: 160px;
     height: 230px;
@@ -807,11 +962,11 @@ body{
 .index_container .section4 .sec4_1 p{
     font-size: 30px;
     color: #503396;
-    margin-left: 60px;
+    margin-left: 20px;
 }
 .index_container .section4 .sec4_2{
     display: flex;
-    width: 1200px;
+    width: 1300px;
     margin: 0 auto;
     align-items: center;
     gap: 30px;
@@ -819,15 +974,16 @@ body{
 }
 .index_container .section4 .sec4_2 i{
     font-size: 30px;
-    margin-bottom: 50px;
+    margin-bottom: 10px;
+    cursor: pointer;
 }
-.index_container .section4 .sec4_2 .add{
+.index_container .section4 .sec4_2 .cinema_float{
     overflow: hidden;
 }
 .index_container .section4 .sec4_2 #cinema_wrap{
     float: left;
-    width: 1200px;
-    overflow: hidden;
+    width: 1080px;
+    transition: transform 0.3s ease;
 }
 
 .index_container .section4 .cinemaInfo{
@@ -1046,6 +1202,7 @@ body{
     top: 50%;
     transform: translate(-50%,-50%);
     background-color: #fff;
+    z-index: 999;
 }
 .index_container .modal_banner.active{
     display: none;
